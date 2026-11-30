@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>The Large Language Model Race :: DV</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Or, what&#39;s changed since last year&#39;s DeepSeek moment?" />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://dverasc.github.io/posts/llmrace/" />
+
+
+
+
+<link rel="stylesheet" href="https://dverasc.github.io/assets/style.css">
+
+  <link rel="stylesheet" href="https://dverasc.github.io/assets/red.css">
+
+
+
+
+
+
+<link rel="apple-touch-icon" href="https://dverasc.github.io/img/apple-touch-icon-192x192.png">
+
+  <link rel="shortcut icon" href="https://dverasc.github.io/img/favicon/red.png">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+  
+    <meta name="twitter:site" content="" />
+  
+    <meta name="twitter:creator" content="" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Large Language Model Race">
+<meta property="og:description" content="Or, what&#39;s changed since last year&#39;s DeepSeek moment?" />
+<meta property="og:url" content="https://dverasc.github.io/posts/llmrace/" />
+<meta property="og:site_name" content="DV" />
+
+  
+    <meta property="og:image" content="https://dverasc.github.io/img/favicon/red.png">
+  
+
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1024">
+
+
+  <meta property="article:published_time" content="2026-07-24 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="red">
+
+
+<div class="container headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    Sometimes a Poet, sometimes a Quant
+  </div>
+</a>
+
+    </div>
+    
+      <div class="menu-trigger">menu</div>
+    
+  </div>
+  
+    <nav class="menu">
+  <ul class="menu__inner menu__inner--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+        
+          <li><a href="/showcase">Showcase</a></li>
+        
+      
+      
+    
+
+    
+  </ul>
+
+  <ul class="menu__inner menu__inner--mobile">
+    
+      
+        <li><a href="/about">About</a></li>
+      
+    
+      
+        <li><a href="/showcase">Showcase</a></li>
+      
+    
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<div class="post">
+  <h1 class="post-title">
+    <a href="https://dverasc.github.io/posts/llmrace/">The Large Language Model Race</a></h1>
+  <div class="post-meta">
+    
+      <span class="post-date">
+        2026-07-24
+        
+          [Updated: 2026-07-24]
+        
+      </span>
+    
+    
+    
+  </div>
+
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <h2 id="introduction">Introduction<a href="#introduction" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>I have a recurring dream where I&rsquo;m running as fast as I can, but not moving forward. When I look down, I realize I&rsquo;m on a f***** treadmill, and I can&rsquo;t get off no matter how hard I try. With a finger on the pulse of stagnation anxiety, I took a look at the state of the large language model industry (and saw a bit of my own mania reflected back.)</p>
+<p>We&rsquo;ve covered the Red Queen Race <a href="/posts/redqueenracei/">before</a> so I&rsquo;ll spare the full recap. The short version: since ChatGPT, every frontier lab has been sprinting just to stay in place. Player A drops a superior model, Player B leapfrogs it, Player C ( emerges and shakes them both up covered that as well with our <a href="/posts/deepseek/">DeepSeek piece</a>), and the techniques get absorbed within weeks. Repeat ad nauseam with players D, E, F, etc. rotating in. The Red Queen doesn&rsquo;t care where the new trick comes from; she just sets the pace higher.</p>
+<p>This piece isn&rsquo;t about the race itself. It&rsquo;s about the runners' economics when nobody can stop running. To get there, we&rsquo;ll talk about airlines.</p>
+<h2 id="the-cycle-in-practice">The Cycle in Practice<a href="#the-cycle-in-practice" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>OpenAI is spending record levels of capital to stay in the running. The company generates roughly $2 billion monthly in revenue but remains <a href="https://valueaddvc.com/blog/openai-revenue-2026-25b-arr-2b-month-and-the-path-to-profitability">unprofitable</a>. Elon Musk, after splitting from OpenAI, created xAI and merged it into SpaceX ahead of SpaceX&rsquo;s <a href="https://finance.yahoo.com/markets/article/spacex-files-ipo-prospectus-offering-a-peek-into-its-finances-205406189.html">June 2026 IPO</a>. Musk&rsquo;s sway over markets has kept xAI in the game, but the economics are uh not necessarily encouraging. The hyperscalers are creating their own models, funding other model creators, and doing it as off balance sheet as possible.</p>
+<p>They’re sprinting as fast as they can to stay in the same position. Stuck on a treadmill, reaching impressive personal records, but not exactly moving the needle when everyone else is simultaneously beating their own personal records.</p>
+<p>And there&rsquo;s no obvious way off. During the Web 2.0 era, the differentiator was network effects: as Facebook grew, MySpace died. Winner-take-all dynamics. AI model providers haven&rsquo;t found an equivalent mechanism yet. API ecosystems create some switching costs, enterprise contracts generate stickiness, and ChatGPT has over <a href="https://sacra.com/c/openai/">900 million weekly active users</a>. But a new model from a competitor can (and regularly does) pull developers and enterprise customers away, if only until the next round of releases. None of these moats approach the self-reinforcing strength of a real network effect. The treadmill keeps spinning, everyone keeps sprinting, and the entire cohort stays in place.</p>
+<h2 id="the-airline-parallel">The Airline Parallel<a href="#the-airline-parallel" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>What do the economics actually look like if nobody can build a moat and everybody keeps sprinting? There&rsquo;s an industry that already knows the answer.</p>
+<p>We&rsquo;ve been considering the structural similarities between the language model landscape and the airline industry. David Oks <a href="https://davidoks.blog/p/why-airlines-are-always-going-bankrupt">argues</a> in the wake of Spirit Airlines' shutdown that airlines destroy investor value in the aggregate. The IATA&rsquo;s <a href="https://www.iata.org/en/pressroom/2025-releases/2025-12-09-01/">2026 outlook</a> projected a 6.8% average return on invested capital, against an 8.2% weighted average cost of capital, aka the industry as a whole earns less than it costs to fund. Oks notes the standard explanations (vulnerability to shocks like 9/11, the 2008 financial crisis, Covid-19, or current oil price instability from the war in Iran) don&rsquo;t necessarily track. Other industries are hit by the same shocks without being structurally unprofitable. In any case, the actual figures ended up worse than projected. IATA&rsquo;s June <a href="https://www.iata.org/en/pressroom/2026-releases/06-07-middle-east-disruptions-high-fuel-prices-halve-airline-industry-profitability">2026 revision</a> (reflecting the fuel price spike from the war in Iran) cut projected profits from $45 billion to $23 billion and dropped the return on invested capital to 4.3% against a cost of capital of 8.5%.</p>
+<p>Let’s chat through the concept. Airlines carry enormous <em>fixed</em> costs (planes, gates, labor contracts, fuel), offer almost no <em>fundamental</em> product differentiation (a seat from JFK to LAX is a seat from JFK to LAX), face <em>volatile</em> demand, and compete fiercely on the <em>same</em> routes. Every time one carrier tries to raise prices or earn decent margins, rivals undercut them and push the industry back toward low or negative returns. The product keeps getting better (cheaper fares, more routes, better booking technology) but the producers keep losing money. The benefits flow to <em>consumers</em>, not shareholders. Like the Oracle himself <a href="https://som.yale.edu/sites/default/files/2021-12/Module8-Readng.pdf">noted</a>:</p>
+<blockquote>
+<p>“the worst sort of business is one that grows rapidly, requires significant capital to engender the growth, and then earns little or no money. Think airlines. Here a durable competitive advantage has proven elusive ever since the days of the Wright Brothers. Indeed, if a farsighted capitalist had been present at Kitty Hawk, he would have done his successors a huge favor by shooting Orville down.”</p>
+</blockquote>
+<p>Hmm, does that description remind you of any other types of businesses?</p>
+<p>An obvious objection is that AI models aren’t identical the way airline seats are. GPT-3.5, Claude Opus 4.6, and Llama 3.1 have measurably different capabilities. A developer choosing between them isn’t just picking variations of a commodity. The problem with the objection is <em>timing</em>. In 2023, the gap between frontier models was large enough that picking the wrong one could mean the difference between a working product and demo ware. But these days, the gap has narrowed to the point where the median enterprise use case (customer service, document processing, internal tooling) can be served adequately by any of the top five or six models with the right combination of harness and context. Differentiation exists at the frontier, for the hardest tasks, but the frontier is where the smallest share of revenue comes from.</p>
+<p>The bulk of the market is converging toward commodity territory. Look at the shift in discourse from &ldquo;token maxing&rdquo; to switching to open source models and managing token spend (a new take on tokenomics). Airbnb moved parts of its AI stack onto Alibaba&rsquo;s Qwen, a Chinese open-source model, for customer service (cutting resolution times from three hours to six seconds thank you very much). A US House probe followed, and Chesky earned himself a <a href="https://www.bloomberg.com/news/articles/2026-05-20/airbnb-s-chesky-says-us-misunderstanding-use-of-chinese-open-source-ai-models">visit to DC</a> to defend the decision, eventually appearing on Bloomberg TV, telling lawmakers they were &ldquo;misunderstanding&rdquo; the technology. Benchmark convergence tells a similar story: the gap between the top-performing pure play lab model and the widening world of open source models on standard benchmarks has never been narrower.</p>
+<p>Airlines went through the same progression: flying used to be a noticeably different experience across carriers…and then it wasn&rsquo;t. The &ldquo;GPT wrappers&rdquo; once dismissed as undifferentiated are where value is <a href="/posts/predictions25/">accruing</a>, precisely because the model layer beneath them is commoditizing. This mirrors the airline dynamic: when flights get cheap, hotels, tourism platforms, and travel agencies thrive. When models get cheap, the developers and companies building on top of them benefit. The producers of the commodity layer do not.</p>
+<p>These brittle economics create a dependency on the state, much like airlines. Airlines need subsidies, bailouts, and protected routes to survive. AI model providers increasingly need government contracts, regulatory favor, and state-aligned capital to sustain operations while operating across borders in ways that create tension between national interests and global markets. On May 2, 2026, Spirit Airlines <a href="https://www.spiritrestructuring.com/resources/Spirit-Airlines-Begins-Orderly-Wind-Down-of-Operations.pdf">announced</a> an orderly wind-down of its operations, effective immediately. Overnight, 17,000 employees <a href="https://www.cnbc.com/2026/05/05/spirit-airlines-bankruptcy-costs.html">lost</a> their jobs, and thousands of passengers were stranded. <a href="https://worldairlinestrategy.substack.com/p/spirit-airlines-failure-strategic-autopsy">Spirit</a> hadn&rsquo;t turned a profit since 2019, filed for bankruptcy twice, saw a $3.8 billion merger with JetBlue blocked, and couldn&rsquo;t absorb the spike in fuel costs from the war in Iran. The gov&rsquo;t offered a last-ditch bailout of up to $500 million for a potential 90% government stake, but bondholders rejected it and the airline folded.</p>
+<p>Spirit was the smallest, most cost-constrained player in a structurally unprofitable industry. It survived as long as it did by ruthlessly minimizing costs, but when an exogenous shock arrived, there was no margin left to absorb it. The question for AI: which provider is the Spirit Airlines of language models? Which company is operating on thin enough margins that the next compute price shock, the next shift in GPU supply, or the next regulatory curveball leaves them grounded?</p>
+<h2 id="the-ipo-window">The IPO Window<a href="#the-ipo-window" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The second half of 2026 is providing the AI industry something it has never had before: public financial disclosures.</p>
+<p>SpaceX (with xAI merged in) went public in June 2026 in the largest IPO in history, raising $75 billion at a $135-per-share price. The stock opened at $161, hit $225.64 within a week, and then did something airline stocks tend to do: it fell. As of mid-July, SPCX has <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262038991-nvda-spacex-musk-spcx-sndk-tradingkey">dropped below</a> its $135 IPO price and trades more than 40% below its peak. Five weeks from peak to below-IPO-price. The <a href="https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html">S-1</a> revealed that xAI&rsquo;s operating loss was ~$6.3 billion in 2025 on $3.2 billion in revenue. <a href="https://www.thevccorner.com/p/spacex-spcx-ipo-s1-teardown-valuation-2026">Starlink&rsquo;s</a> $4.4 billion operating profit couldn&rsquo;t offset it. Investors got their first real look at the economics of a company with significant AI model exposure, and they do not seem to love what they saw.</p>
+<p>Some might argue (and they&rsquo;d be right) that even below its IPO price, SpaceX still has a market cap north of $1.5 trillion. Airlines don&rsquo;t trade at those multiples on their best days. So either the market is catastrophically mispricing these companies, or the airline analogy captures the cost structure but misses something about the revenue potential. I&rsquo;m leaning toward the former, but I&rsquo;ll hold that thought until we see Anthropic&rsquo;s S-1. Anthropic and OpenAI have both filed confidential S-1s. When those go public, we&rsquo;ll finally learn whether the AI model industry&rsquo;s economics resemble a cloud platform (high margins, improving unit economics) or an airline (high revenue, higher costs, value destruction in aggregate).</p>
+<h2 id="the-shape-of-consolidation">The Shape of Consolidation<a href="#the-shape-of-consolidation" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>If the generative AI industry follows the airline industry’s dynamics, what can we expect? Consolidation among a select few providers that are large enough to make the economics work is virtually inevitable. These consolidated providers will have to comply with national and international regulations and differentiate through branding, scale, and financial engineering.</p>
+<p>In the airline world, survivors tend to fall into two categories:</p>
+<ul>
+<li><strong>Flag carriers:</strong> state-backed airlines that enjoy subsidies, bailouts, and protected market access. Emirates (owned by the Dubai government), Qatar Airways (state-owned), Turkish Airlines (majority state-owned), and historically British Airways all benefit from governments that treat air connectivity as national infrastructure rather than an ordinary business.</li>
+<li><strong>Consolidated private carriers:</strong> American, Delta, and United, all products of decades of mergers and bankruptcy restructuring. They aren&rsquo;t state-owned, but they aren&rsquo;t independent of the state either: the federal government bailed out the entire U.S. airline industry during Covid to the tune of roughly $50 billion. Even the &ldquo;private&rdquo; carriers need the state when conditions deteriorate far enough.</li>
+</ul>
+<p>The AI model industry appears headed toward a similar bifurcation, with one crucial addition. On one side, there are effectively flag carrier models: DeepSeek, backed by a Chinese hedge fund operating within China&rsquo;s broader AI ambitions, and Mistral, the Paris-based lab &amp; European champion (also creators of the best model name, le chat). On the other side, American labs seek to become consolidated private carriers: large enough to sustain the economics, dependent on a handful of deep-pocketed corporate patrons (Microsoft for OpenAI, Google and Amazon for Anthropic), and increasingly entangled with government contracts and regulatory frameworks.</p>
+<p>Consider this soundbite from OpenAI CFO Sarah Friar, in a November 2025 <a href="https://www.cnn.com/2025/11/06/tech/openai-backtracks-government-support-chip-investments">interview</a>, discussing government-backed financing for AI infrastructure:</p>
+<blockquote>
+<p>&ldquo;The backstop, the guarantee, that allows the financing to happen, that can really drop the cost of the financing but also increase the loan-to-value, so the amount of debt that you can take on top of an equity portion.&rdquo;</p>
+</blockquote>
+<p>(Friar and Altman later walked this back, clarifying that OpenAI wasn&rsquo;t seeking a government bailout. <em>My &ldquo;I&rsquo;m not asking for a bailout&rdquo; shirt has people asking a lot of questions already answered by my shirt</em>.)</p>
+<p>Unfortunately for the elegance of our analogy, there&rsquo;s a third category the airline comparison doesn&rsquo;t cleanly capture: Google and Meta. These companies run frontier AI models but don&rsquo;t need them to be profitable as standalone businesses. Google can subsidize Gemini through advertising and cloud revenue indefinitely. Meta is looking to do the same. They&rsquo;re not on the treadmill in the same way because they own the gym (something SpaceX appears to have picked <a href="https://www.anthropic.com/news/higher-limits-spacex">up on.</a>)</p>
+<p>Anyway, this is why our analogy still has some weight: Google and Meta aren&rsquo;t just building AI model businesses. They&rsquo;re building AI-augmented advertising and cloud businesses (Meta threw their hat in the cloud ring very <a href="https://www.cnbc.com/2026/07/01/meta-stock-cloud-ai-compute.html">recently</a>). The standalone and pure-play AI model market (OpenAI &amp; Anthropic&rsquo;s goal) resembles airlines. And it&rsquo;s the one where economic pressure determines who survives and on whose terms. The conglomerates set the pace of commoditization (by offering competitive models at subsidized prices), but they don&rsquo;t experience the consequences. The pure-play labs do.</p>
+<h2 id="the-conscience-problem-not-consciousness">The Conscience Problem (NOT CONSCIOUSNESS)<a href="#the-conscience-problem-not-consciousness" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Okay, so the analogy is pretty good. Then we hit some complications. I’ll go deeper into those, which seems like a lot after 2,000 words on airlines. Bear with me.</p>
+<p>In the <a href="/posts/supplychaini/">Visible</a> <a href="/posts/supplychainii/">Hand</a> <a href="/posts/supplychainiii/">trilogy</a>, we covered an angle of this: Anthropic signed a $200 million contract with the Department of Defense through Palantir, which used Claude on classified networks. When Anthropic pushed back on the scope of military use (insisting on prohibitions against mass domestic surveillance and fully autonomous weapons), the relationship collapsed. Defense Secretary Pete Hegseth declared that AI models with &ldquo;ideological tuning&rdquo; had no place in the &ldquo;Department of War.&rdquo; Anthropic&rsquo;s CEO responded that the company could not &ldquo;in good conscience accede to their request.&rdquo; The result: the administration designated an American AI company a &ldquo;supply chain risk&rdquo; and barred federal contractors from working with it.</p>
+<p>Airlines don&rsquo;t face this problem. An airline doesn&rsquo;t have ethical objections to where it flies. It doesn&rsquo;t refuse routes. It doesn&rsquo;t push back on passenger behavior after landing. The flag carrier model works for airlines because the product is politically inert: a seat is a seat. AI is not politically inert. An AI model that can write code can write malware. An AI model that can analyze intelligence can enable surveillance. An AI model that can generate persuasive text can generate propaganda. The terms of state sponsorship come with obligations about what the model can and cannot do, and those obligations may conflict with the company&rsquo;s stated values &amp; strategy, its customers' expectations, or its developers' willingness to show up to work.</p>
+<p>This scenario has interesting analytical ramifications outside of the drama: after all, Anthropic didn&rsquo;t exactly collapse after losing the DOD relationship. Less than four months later, it filed for an IPO at a $965 billion valuation, backed by a $65 billion Series H. It found a different path, not flag carrier status, but private capital at scale. That path is riskier. Private capital is more impatient than a government backstop. Venture investors and public-market shareholders expect returns on a timeline that a sovereign sponsor does not. Anthropic is betting that commercial revenue and corporate partnerships (circular financing if you prefer) can sustain the economics without accepting every state demand. Whether that bet pays off depends on whether the economics of AI models ever improve enough to generate real margins or whether today&rsquo;s structural unprofitability is permanent.</p>
+<p>This is where the airline analogy breaks and reveals a fun, new twist to the analysis. The AI model industry faces a trilemma that airlines never did.</p>
+<ul>
+<li><strong>Option one:</strong> accept flag carrier status with all its constraints. Build your business around government requirements even when they conflict with your public strategy or values (you know, like Anthropic’s strange values of not having their product used for autonomous weapons), like defense contractors and state-operated corporations. This is the path of least financial resistance and most strategic friction. The economics work, but the product becomes inseparable from the state’s interests.</li>
+<li><strong>Option two:</strong> refuse flag carrier status, rely on private capital, and operate on thinner margins with less protection. This is Anthropic’s current bet — a $965 billion valuation backed by a $65 billion <a href="https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/">Series H</a>, with an irrevocably altered relationship with the gov’t it walked away from. The economics are harder. Private capital is more impatient than a sovereign sponsor. Venture investors and public-market shareholders expect returns on a timeline that a government backstop does not. But the product remains yours to define.</li>
+<li><strong>Option three:</strong> the tension proves unresolvable, and the industry fractures along political lines like defense supply chains. Some models get approved for government use, others don&rsquo;t. Companies sort themselves into camps based on what compromises they&rsquo;re willing to make. We&rsquo;re arguably already watching this happen: the DOD&rsquo;s designation of Anthropic as a &ldquo;supply chain risk&rdquo; was the first visible crack, and the <a href="https://snyk.io/blog/fable-mythos-suspension-security-takeaways/">Fable</a> episode widened it. In June, the Commerce Department opened the floodgates and issued an export-control directive forcing Anthropic to pull its two most advanced models offline globally aka the first time the US government caused a leading AI company to retract its systems from public use. The ban lasted two weeks before being partially <a href="https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says">lifted</a>. If you&rsquo;re an enterprise customer choosing a model provider, congrats! You now have to account for geopolitical risk in areas you never even considered.</li>
+</ul>
+<h2 id="okay-cool-but-what-if-youre-not-an-ai-lab">Okay Cool, But What If You&rsquo;re Not an AI Lab?<a href="#okay-cool-but-what-if-youre-not-an-ai-lab" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>If you&rsquo;re an organization using AI models, the dynamics described here aren&rsquo;t academic. They&rsquo;re procurement risks. The model your business depends on today may be priced differently in six months, deprecated in twelve, or operated by a company that no longer exists in twenty-four.</p>
+<p>When Spirit Airlines shut down, hotels and travel agencies that built packages around Spirit routes scrambled overnight. The AI equivalent: if your product hardcodes a single model provider&rsquo;s API, you&rsquo;re one terms-of-service change away from a scramble of your own.</p>
+<p>Build abstraction layers.</p>
+<p>Evaluate concentration risk, not just which provider you use, but whether that provider&rsquo;s economics are sustainable and whether their macro positioning creates exposure for your business. Treat your AI infrastructure the way we argue you should treat any digital supply chain dependency: with diversification, contingency planning, and a clear understanding of what happens when a key supplier goes under (or uh gets labeled a supply chain risk by the DOD).</p>
+<p><em>(If you&rsquo;d like help doing some of this analysis and infra work, please reach out: diego @ wayspire.com and we can chat)</em></p>
+<h2 id="conclusion">Conclusion<a href="#conclusion" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The economics of the AI model industry look increasingly like the airline industry&rsquo;s. A small set of state-adjacent companies will survive bruising competition, enormous fixed costs, and regulatory scrutiny, while consumers and application-layer businesses capture most of the value. Cheap, powerful AI will likely be underwritten by states and deep-pocketed corporate patrons who view these systems as critical infrastructure rather than stand-alone businesses.</p>
+<p>But the airline analogy, for all its explanatory power, breaks down at exactly the point that matters most. Airlines are infrastructure that doesn&rsquo;t think. AI models are infrastructure that does, or at least mimics thinking well enough that the distinction is politically irrelevant (debating consciousness is for a different piece entirely). That difference means the flag carrier model comes with a cost that air travel never imposed: the obligation to ideologically bake in your sponsor&rsquo;s interests into your product&rsquo;s capabilities, even when those interests make your engineers uncomfortable, your customers nervous, and your acceptable-use policies incoherent.</p>
+<p>Anthropic&rsquo;s bet that private capital can replace state sponsorship is the most consequential experiment in the industry, and we will evaluate it in public once its S-1 goes live. If Anthropic can sustain itself commercially without compromising its position, it proves a third path exists between flag carrier obedience and extinction. If it can&rsquo;t&hellip;if the economics force it back to the negotiating table with the same governments it walked away from, then the airline parallel is far more than an analogy, it&rsquo;s uh…well it&rsquo;s a forecast.</p>
+<h2 id="credits">Credits<a href="#credits" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Huge thank you to <a href="https://www.linkedin.com/in/noelia-veras/">Noelia Veras</a> for her help with research and editing . Outside of patiently listening to my rants about these industries, she put in a massive shift looking into the different companies &amp; players as well as contributing both her writing and editorial voice to the piece.</p>
+<h2 id="references">References<a href="#references" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<ul>
+<li>Al Jazeera. (2026, July 1). US lifts restrictions on Anthropic&rsquo;s powerful AI models Fable and Mythos. Al Jazeera. Retrieved July 22, 2026 from <a href="https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says">https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says</a> (Al Jazeera)</li>
+<li>Buffett, W. (2008, February). Berkshire Hathaway 2007 Annual Letter to Shareholders. Reproduced in Yale School of Management Module 8 Reading. Retrieved July 22, 2026 from <a href="https://som.yale.edu/sites/default/files/2021-12/Module8-Readng.pdf">https://som.yale.edu/sites/default/files/2021-12/Module8-Readng.pdf</a> (Yale SOM / Berkshire Hathaway)</li>
+<li>CNBC. (2026, May 5). Spirit Airlines bankruptcy costs. CNBC. Retrieved July 22, 2026 from <a href="https://www.cnbc.com/2026/05/05/spirit-airlines-bankruptcy-costs.html">https://www.cnbc.com/2026/05/05/spirit-airlines-bankruptcy-costs.html</a> (CNBC)</li>
+<li>Duffy, K. (2026, July 1). Meta stock rises on cloud AI compute announcement. CNBC. Retrieved July 22, 2026 from <a href="https://www.cnbc.com/2026/07/01/meta-stock-cloud-ai-compute.html">https://www.cnbc.com/2026/07/01/meta-stock-cloud-ai-compute.html</a> (CNBC)</li>
+<li>International Air Transport Association. (2025, December 9). Airline Profitability Stabilizes with 3.9% Net Margin Expected in 2026. IATA Pressroom. Retrieved July 22, 2026 from <a href="https://www.iata.org/en/pressroom/2025-releases/2025-12-09-01/">https://www.iata.org/en/pressroom/2025-releases/2025-12-09-01/</a> (IATA)</li>
+<li>International Air Transport Association. (2026, June 7). Middle East Disruptions and High Fuel Prices Halve Airline Industry Profitability. IATA Pressroom. Retrieved July 22, 2026 from <a href="https://www.iata.org/en/pressroom/2026-releases/06-07-middle-east-disruptions-high-fuel-prices-halve-airline-industry-profitability/">https://www.iata.org/en/pressroom/2026-releases/06-07-middle-east-disruptions-high-fuel-prices-halve-airline-industry-profitability/</a> (IATA)</li>
+<li>Menlo Ventures. (2025, December 9). 2025: The State of Generative AI in the Enterprise. Menlo Ventures. Retrieved July 22, 2026 from <a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/">https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/</a> (Menlo Ventures)</li>
+<li>Oks, D. (2026, May 4). Why airlines are always going bankrupt. David Oks Blog. Retrieved July 22, 2026 from <a href="https://davidoks.blog/p/why-airlines-are-always-going-bankrupt">https://davidoks.blog/p/why-airlines-are-always-going-bankrupt</a> (David Oks)</li>
+<li>Sacra. (2026, June 15). OpenAI revenue, valuation &amp; funding. Sacra. Retrieved July 22, 2026 from <a href="https://sacra.com/c/openai/">https://sacra.com/c/openai/</a> (Sacra)</li>
+<li>Sitebolts. (2024, September 20). The Red Queen&rsquo;s Race: Lessons from Biology for IT. Sitebolts. Retrieved July 22, 2026 from &lt;/posts/redqueenracei/&gt; (Sitebolts)</li>
+<li>Sitebolts. (2025, January). DeepSeek AI: A Deep Dive. Sitebolts. Retrieved July 22, 2026 from <a href="/posts/deepseek/">/posts/deepseek/</a> (Sitebolts)</li>
+<li>Sitebolts. (2025). The Visible Hand: When Digital Supply Chains Meet Geopolitical Reality. Sitebolts. Retrieved July 22, 2026 from <a href="/posts/supplychaini/">/posts/supplychaini/</a> (Sitebolts)</li>
+<li>Sitebolts. (2025). When Digital Supply Chains Meet Geopolitical Reality Part II: Electric Boogaloo. Sitebolts. Retrieved July 22, 2026 from <a href="/posts/supplychainii/">/posts/supplychainii/</a> (Sitebolts)</li>
+<li>Sitebolts. (2025). When Digital Supply Chains Meet Geopolitical Reality Part III: The Trilogy. Retrieved July 22, 2026 from <a href="/posts/supplychainiii/">/posts/supplychainiii/</a> (Sitebolts)</li>
+<li>Sitebolts. (2025, December 25). Sitebolts Predictions 2025-2026. Sitebolts. Retrieved July 22, 2026 from <a href="/posts/predictions25/">/posts/predictions25/</a> (Sitebolts)</li>
+<li>Sircar, A. (2026, May 21). Airbnb CEO Brian Chesky Called Chinese AI Fast And Cheap. Now, Congress Wants Answers. Forbes. Retrieved July 22, 2026 from <a href="https://www.forbes.com/sites/anishasircar/2026/05/21/airbnb-ceo-brian-chesky-called-chinese-ai-fast-and-cheap-now-congress-wants-answers/">https://www.forbes.com/sites/anishasircar/2026/05/21/airbnb-ceo-brian-chesky-called-chinese-ai-fast-and-cheap-now-congress-wants-answers/</a> (Forbes)</li>
+<li>Snyk. (2026, June 14). When a Government Pulls an AI Model: Security Takeaways from the Fable and Mythos Suspension. Snyk Blog. Retrieved July 22, 2026 from <a href="https://snyk.io/blog/fable-mythos-suspension-security-takeaways/">https://snyk.io/blog/fable-mythos-suspension-security-takeaways/</a> (Snyk)</li>
+<li>SpaceX, Inc. (2026, May 20). S-1 Registration Statement. U.S. Securities and Exchange Commission. Retrieved July 22, 2026 from <a href="https://finance.yahoo.com/markets/article/spacex-files-ipo-prospectus-offering-a-peek-into-its-finances-205406189.html">https://finance.yahoo.com/markets/article/spacex-files-ipo-prospectus-offering-a-peek-into-its-finances-205406189.html</a> (Yahoo Finance / CNBC)</li>
+<li>Spirit Airlines. (2026, May 2). Spirit Airlines Begins Orderly Wind-Down of Operations. Spirit Restructuring. Retrieved July 22, 2026 from <a href="https://www.spiritrestructuring.com/resources/Spirit-Airlines-Begins-Orderly-Wind-Down-of-Operations.pdf">https://www.spiritrestructuring.com/resources/Spirit-Airlines-Begins-Orderly-Wind-Down-of-Operations.pdf</a> (Spirit Airlines)</li>
+<li>Stempel, J. &amp; Kaye, B. (2025, November 6). OpenAI backtracks on government support for chip investments. CNN. Retrieved July 22, 2026 from <a href="https://www.cnn.com/2025/11/06/tech/openai-backtracks-government-support-chip-investments">https://www.cnn.com/2025/11/06/tech/openai-backtracks-government-support-chip-investments</a> (CNN)</li>
+<li>TradingKey. (2026, July). SpaceX IPO Makes History, But Breaks Below Offer Price a Month Later. TradingKey. Retrieved July 22, 2026 from <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262038991-nvda-spacex-musk-spcx-sndk-tradingkey">https://www.tradingkey.com/analysis/stocks/us-stocks/262038991-nvda-spacex-musk-spcx-sndk-tradingkey</a> (TradingKey)</li>
+<li>Value Add VC. (2026). OpenAI Revenue 2026: $25B ARR and a -122% Operating Margin. Value Add VC. Retrieved July 22, 2026 from <a href="https://valueaddvc.com/blog/openai-revenue-2026-25b-arr-2b-month-and-the-path-to-profitability">https://valueaddvc.com/blog/openai-revenue-2026-25b-arr-2b-month-and-the-path-to-profitability</a> (Value Add VC)</li>
+<li>Wile, R. (2026, May 21). &lsquo;Financials look reckless&rsquo;: Lifting the xAI hood in the SpaceX IPO. Yahoo Finance / Morningstar. Retrieved July 22, 2026 from <a href="https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html">https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html</a> (Yahoo Finance / Morningstar)</li>
+<li>World Airline Strategy. (2026, May 3). Why Spirit Airlines Failed: A Strategic Autopsy. World Airline Strategy (Substack). Retrieved July 22, 2026 from <a href="https://worldairlinestrategy.substack.com/p/spirit-airlines-failure-strategic-autopsy">https://worldairlinestrategy.substack.com/p/spirit-airlines-failure-strategic-autopsy</a> (World Airline Strategy)</li>
+<li>Wu, S. (2026, May 28). Anthropic raises $65 billion, nears $1T valuation ahead of IPO. TechCrunch. Retrieved July 22, 2026 from <a href="https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/">https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/</a> (TechCrunch)</li>
+<li>Yuen, E. (2026, May 21). SpaceX SPCX IPO S-1 Full Teardown: $1.75 Trillion Valuation, Starlink, xAI, and the Anthropic Deal. The VC Corner. Retrieved July 22, 2026 from <a href="https://www.thevccorner.com/p/spacex-spcx-ipo-s1-teardown-valuation-2026">https://www.thevccorner.com/p/spacex-spcx-ipo-s1-teardown-valuation-2026</a> (The VC Corner)</li>
+<li>Zhang, C. (2026, May 20). Airbnb&rsquo;s Chesky Says US &lsquo;Misunderstanding&rsquo; Use of Chinese Open-Source AI Models. Bloomberg. Retrieved July 22, 2026 from <a href="https://www.bloomberg.com/news/articles/2026-05-20/airbnb-s-chesky-says-us-misunderstanding-use-of-chinese-open-source-ai-models">https://www.bloomberg.com/news/articles/2026-05-20/airbnb-s-chesky-says-us-misunderstanding-use-of-chinese-open-source-ai-models</a> (Bloomberg)</li>
+</ul>
+
+      </div></div>
+
+  
+  
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        <span class="button previous">
+            <a href="https://dverasc.github.io/posts/conwayslawai/">
+                <span class="button__icon">←</span>
+                <span class="button__text">Conway’s Law in the Age of Artificial Intelligence</span>
+            </a>
+        </span>
+        
+        
+        <span class="button next">
+            <a href="https://dverasc.github.io/posts/supplychainiii/">
+                <span class="button__text">When Digital Supply Chains Meet Geopolitical Reality Part III: The Trilogy</span>
+                <span class="button__icon">→</span>
+            </a>
+        </span>
+        
+    </div>
+</div>
+
+  
+
+  
+
+</div>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2026 Powered by <a href="http://gohugo.io">Hugo</a></span>
+    
+        <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+<script src="https://dverasc.github.io/assets/main.js"></script>
+<script src="https://dverasc.github.io/assets/prism.js"></script>
+
+
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>

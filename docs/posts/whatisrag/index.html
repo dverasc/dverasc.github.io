@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>What is RAG? :: DV</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grounding Generative AI: A Practical Guide to Retrieval Augmented Generation" />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://dverasc.github.io/posts/whatisrag/" />
+
+
+
+
+<link rel="stylesheet" href="https://dverasc.github.io/assets/style.css">
+
+  <link rel="stylesheet" href="https://dverasc.github.io/assets/red.css">
+
+
+
+
+
+
+<link rel="apple-touch-icon" href="https://dverasc.github.io/img/apple-touch-icon-192x192.png">
+
+  <link rel="shortcut icon" href="https://dverasc.github.io/img/favicon/red.png">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+  
+    <meta name="twitter:site" content="" />
+  
+    <meta name="twitter:creator" content="" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What is RAG?">
+<meta property="og:description" content="Grounding Generative AI: A Practical Guide to Retrieval Augmented Generation" />
+<meta property="og:url" content="https://dverasc.github.io/posts/whatisrag/" />
+<meta property="og:site_name" content="DV" />
+
+  
+    <meta property="og:image" content="https://dverasc.github.io/img/favicon/red.png">
+  
+
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1024">
+
+
+  <meta property="article:published_time" content="2024-12-10 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="red">
+
+
+<div class="container headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    Sometimes a Poet, sometimes a Quant
+  </div>
+</a>
+
+    </div>
+    
+      <div class="menu-trigger">menu</div>
+    
+  </div>
+  
+    <nav class="menu">
+  <ul class="menu__inner menu__inner--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+        
+          <li><a href="/showcase">Showcase</a></li>
+        
+      
+      
+    
+
+    
+  </ul>
+
+  <ul class="menu__inner menu__inner--mobile">
+    
+      
+        <li><a href="/about">About</a></li>
+      
+    
+      
+        <li><a href="/showcase">Showcase</a></li>
+      
+    
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<div class="post">
+  <h1 class="post-title">
+    <a href="https://dverasc.github.io/posts/whatisrag/">What is RAG?</a></h1>
+  <div class="post-meta">
+    
+      <span class="post-date">
+        2024-12-10
+        
+          [Updated: 2024-12-10]
+        
+      </span>
+    
+    
+    
+  </div>
+
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <h2 id="introduction">Introduction<a href="#introduction" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>“AI” is everywhere. I don’t have to tell you twice. It’s Q4 2024! There are Anthropic ads at the airport and Gemini commercials during major sporting events. Kids say “ChatGPT it” instead of “Google It.” So…yeah, it’s everywhere and (don’t quote me on this), it might actually be moving beyond the early adopter phase. With that in mind, I won’t talk about it from either the doomer or shill “AGI” perspective today. There’s enough of that out there. Instead, we’re going to take a far more pragmatic approach and look at a prevalent system design pattern for generative AI applications: Retrieval Augmented Generation (or RAG).</p>
+<p>This will be a particularly grounded and sort of hands-on keyboard case study, so I’ll assume that anyone reading this (technical or business-facing) is not just knowledgeable on AI trends, but has enough competence to know the current limitations of these applications, their impacts on product, and is just generally a bit more experienced compared to someone who’s merely played with Claude a couple times.</p>
+<h2 id="ok-but-wtf-is-rag-really">Ok, but WTF is RAG really?<a href="#ok-but-wtf-is-rag-really" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Before diving in, let’s set some context. In short, RAG is a technique and design pattern optimized to provide relevant context to a generative model. In even shorter, as <a href="https://x.com/HamelHusain/status/1798757828100047063">Hamel Husain</a> puts it, “RAG -&gt; Provide relevant context.” It’s a technique to ground generative output with context to minimize hallucinations, enable few-shot learning, and provide updated data without retraining or fine-tuning.</p>
+<p>Let’s explore this concept further. Here are relevant questions to maximize this technique:</p>
+<ul>
+<li><em>How</em> do we provide context?</li>
+<li><em>Where</em> is it coming from?</li>
+<li><em>What</em> makes it relevant?</li>
+</ul>
+<p>These lead down extremely deep paths that could have their own stand-alone pieces (hint: that’s called foreshadowing). We won’t explore each one to that level, but we’ll cover real-life examples of how to approach each.</p>
+<h2 id="retrieval-or-r">Retrieval, or “R”<a href="#retrieval-or-r" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>We’ll go letter by letter. Retrieval is, in so many words, a “new” look at search technology. It comes down to: there is data (“context”) in a database that needs to be queried (“retrieved”) accurately and relevantly. This particular section of the system has had previous gold rushes (see uh Google), so there are a lot of best practices, products, and standards that provide a robust foundation for development. We’ll cover some of these, focusing on techniques I’ve used in the wild.</p>
+<h3 id="vector-databases">Vector Databases<a href="#vector-databases" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>First, let’s cover the most buzz word-heavy part of retrieval. The tools of this particular trade are databases, specifically a type designed to store vector embeddings. Embeddings are another completely different path you can dive deeper into, but for the sake of this piece, just keep in mind that this type of data is:</p>
+<ul>
+<li>Representations of semantic data (like words, sentences, or even images) as ordered lists of numbers (vectors) where similar items exhibit similar numerical patterns.</li>
+</ul>
+<p>The surge in generative AI interest has led to a rise in specialist databases for this type of storage, with popular names including ChromaDB, Pinecone, Weaviate, and FAISS. They have different pros and cons, but the overall theme is that these are “modern, AI-native” specialized databases. The other options are extensions or additions to traditional databases, like Mongo Atlas &amp; Postgres, which offer vector storage, indexing, and retrieval capabilities as part of their overall product offering. MongoDB is the leader in NoSQL and Postgres and pg vector are the main names in SQL.</p>
+<p>This piece will not get into the nitty-gritty of which is better, since everyone operates under vastly different contexts. I think the key is identifying your legacy infrastructure (if any) and making the decision that balances budget, integration, and internal strengths. As a quick anecdote, I’ve explored all the ones named in this piece so far and found that pgvector really hits a nice balance between:</p>
+<ul>
+<li><strong>Existing client infrastructures</strong> (which tend to be SQL-based)</li>
+<li><strong>Expanding capabilities</strong> (it supports a wide variety of the modern gen AI use cases, i.e., hybrid search)</li>
+<li><strong>Maximum resource leverage</strong> (it’s open source!)</li>
+</ul>
+<h3 id="data-schema-and-embeddings">Data Schema and Embeddings<a href="#data-schema-and-embeddings" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>After you get the database discussion out of the way, retrieval becomes a game of relevance. The goal should be to create a system that supports rapid iteration, tests, and tweaks since “relevance” is a fluid and evolving concept. That starts with the initial data schema.</p>
+<p>For example, let’s say your RAG use case involves storing unstructured data from large, text-heavy documents such as transcripts from earnings calls or agency filings. Users will need to pull specific key word matches and search through the semantic meaning of certain phrases or sentences. This requires granular (almost sentence-level) searching and converting the contents from string text to vector embeddings. This conversion is done with embedding models, usually offered by the large providers (i.e. OpenAI, Anthropic) or options from a fairly robust open-source community. The mechanics of this process are out of scope for this guide, but the idea is basically that the process that inserts a document and its data will also run that conversion and insertion.</p>
+<p><img src="/images/what-is-rag/rag-1.png" alt="Diagram: raw data (text, etc.) passes through an embedding model to become a vector embedding"></p>
+<p><img src="/images/what-is-rag/rag-2.png" alt="Diagram: the sentence &ldquo;My name is Diego&rdquo; passes through an embedding model to become a vector like [0.54, -0.21, 0.49..]"></p>
+<p>A naive implementation for something like this (and common in demoware) is storing the document in file in some sort of blob service and storing the URL and entire content as one entry in a table, something like:</p>
+<p><strong>Document Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>UUID, PK</td>
+</tr>
+<tr>
+<td>doc_file_name</td>
+<td>str</td>
+</tr>
+<tr>
+<td>doc_file_url</td>
+<td>str</td>
+</tr>
+<tr>
+<td>doc_text_content</td>
+<td>str</td>
+</tr>
+<tr>
+<td>doc_vector_content</td>
+<td>vector</td>
+</tr>
+</tbody>
+</table>
+<p>This works initially, but it opens a giant can of worms for any real-world scenario, for example:</p>
+<ul>
+<li>What happens if a document is extremely long? Most embedding models have a content processing limit, so you’ll likely hit that limit with documents over a certain size using this strategy.</li>
+<li>How do you preserve the signal of a relevant section in a noisy, irrelevant document?</li>
+</ul>
+<h3 id="chunking">Chunking<a href="#chunking" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>One common solution to the limit problem is chunking the document, which means splitting the content based on some condition, turning one document into several chunks. Again, this specific section could be an entire piece by itself, but generally speaking, the best way to think about chunking is connecting it to the unique nature or circumstances of your use case:</p>
+<ul>
+<li><strong>Fixed-size chunking:</strong> If your documents and use case are straightforward, you can do fixed-size chunking and define a chunk size (i.e., 500 characters).</li>
+<li><strong>Structure-based chunking:</strong> Another approach for cases where the documents are consistent in format and structure is chunking based on that structure (i.e., the first paragraph header after a line break followed by X amount of sentences is where a chunk starts and ends).</li>
+<li><strong>Semantic chunking:</strong> On the other hand, if your documents are inconsistent in structure and have very semantically rich content, consider chunking based on that semantic content. That’s a bit more complicated to implement, but it requires splitting up your chunks by their semantic scores so that each might be different size or length but includes the most semantically relevant content in each chunk.</li>
+</ul>
+<p>Regardless of the chunking technique, you’ll likely end up with a table structure that reflects something like this:</p>
+<p><strong>Document Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doc_id</td>
+<td>UUID, PK</td>
+</tr>
+<tr>
+<td>doc_file_name</td>
+<td>str</td>
+</tr>
+<tr>
+<td>doc_file_url</td>
+<td>str</td>
+</tr>
+<tr>
+<td>doc_text_content</td>
+<td>str</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Document Chunk Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chunk_id</td>
+<td>UUID, PK</td>
+</tr>
+<tr>
+<td>doc_id</td>
+<td>UUID, FK</td>
+</tr>
+<tr>
+<td>chunk_text_content</td>
+<td>str</td>
+</tr>
+<tr>
+<td>chunk_vector_content</td>
+<td>vector</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/images/what-is-rag/rag-3.png" alt="Diagram: an original document (Doc_ID PK) is split by fixed-size, semantic, or other chunking into Chunks A, B, and C, each with a Chunk_ID PK and a Doc_ID FK"></p>
+<p>This data reflects a parent-child relationship, where a whole document is stored in one table and its chunks (along with vector content) are stored in a separate table. That design supports a search implementation that mitigates the issues outlined above in several ways:</p>
+<ul>
+<li>Storing the parent document and its chunks with a foreign key relationship allows us to handle documents of any size, as a properly built indexing process should avoid a single chunk hitting an embedding model limit.</li>
+<li>We can maintain granular semantic meaning in a more isolated context, since we can run our search process on the chunk content. Due to the foreign key relationship, it’s relatively simple to search over the individual chunks and return the whole document if needed.</li>
+</ul>
+<p><img src="/images/what-is-rag/rag-4.png" alt="Diagram: a user query finds the most relevant chunk, the chunk&rsquo;s foreign key returns its parent document, and the query plus document are added as context for LLM inference to produce a response"></p>
+<h3 id="search-types">Search Types<a href="#search-types" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>That’s just the initial database design and chunking strategy! There are many other aspects of retrieval that can be explored. Let’s examine the search component itself. If we continue our earlier example (which assumes a Postgres RAG implementation), we can now take a look at how to craft the appropriate queries based on the search type, broadly grouped as:</p>
+<h4 id="a-lexical-search">A) Lexical Search<a href="#a-lexical-search" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h4>
+<p>The first type of search that usually comes to mind, lexical can also be thought of as “key word search.” This category examines the actual characters and words in a query and can range from something as simple as <code>SELECT * WHERE (x) LIKE</code> to something more complex like a BM25 (Best Match 25) ranking function that accounts for document length and term saturation. The key idea that binds all these kinds of implementations is that under the hood, we’re trying to match the <em>terms, characters, and words</em> in the query to the <em>terms, characters, and words</em> in the data.</p>
+<h4 id="b-semantic-search">B) Semantic Search<a href="#b-semantic-search" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h4>
+<p>This is the newest buzzword search you’ve seen on a viral LinkedIn post or Twitter thread. Unlike lexical or key word search, the techniques and algorithms of semantic search focus on comparing <em>meaning and concepts</em>, even when exact words or terms may not match. You can really think of this as searching by vibes. As mentioned in the earlier section, this technique requires transforming text into numerical vectors that capture vibes // meaning based on the underlying language model’s understanding of contextual relationships between words and concepts, allowing us to find similar content even when the words differ.</p>
+<h4 id="c-hybrid-search">C) Hybrid Search<a href="#c-hybrid-search" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h4>
+<p>This combines the two schools. The core idea is combining techniques and approaches from both lexical and hybrid to achieve the best of both worlds. Think of it as using both a dictionary and a thesaurus - you gain the accuracy of exact word matching along with the flexibility of discovering related concepts. There are various implementation strategies, but common approaches include:</p>
+<ul>
+<li>Computing and combining relevance scores from both lexical and semantic searches.</li>
+<li>Using fast lexical search to create a candidate set, then refining with semantic search.</li>
+<li>Dynamically adjusting the balance between lexical and semantic matching based on query characteristics.</li>
+</ul>
+<p>As you can see, the retrieval space is dense, with many areas to explore. From the broader perspective of the complex system, it’s just the beginning. Next comes the augmentation aspect of things.</p>
+<h2 id="augmented-or-a">Augmented, or “A”<a href="#augmented-or-a" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The “A” section here represents the delivery of the retrieved data from the earlier section. After a search query has been performed and “relevant” data has been returned, it can be extremely valuable when integrated with large language model inference. This value comes from the additional context the data provides to the model. Large language models come pre-trained and can be used for various inference tasks with just a natural language prompt. However, there are some key things to note about this out-of-the-box, naive inference:</p>
+<ul>
+<li>The model’s data is capped at a certain point in time, i.e., data scraped from the internet <em>as it was on the day it was collected.</em></li>
+<li>The model’s data comes from various sources (with different public access levels) but is capped at a certain scale, meaning there’s data siloed away from the model’s training and unknowable to it.</li>
+</ul>
+<p>This implies an inherent cut-off in its knowledge base in both timeliness and scope, leading to higher chance of “hallucinations” or, more generally, less relevant responses. LLMs are optimized to output the most statistically likely token to appear after the previous one and will always try to respond to a query, even if its world model or training data lacks information to give the “correct” answer. Changing this cut-off at the training stage requires entirely new training run(s) to update its weights with fresh data. Providing fresh data as context during inference mitigates this knowledge cut-off and avoids retraining at a higher cadence while increasing the chance of an accurate response.</p>
+<h3 id="example-internal-support-bot">Example: Internal Support Bot<a href="#example-internal-support-bot" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>This augmentation can be as simple as providing data from private internal documents to a support bot for its replies:</p>
+<ol>
+<li>User asks what the company’s PTO policy is.</li>
+<li>Since this policy isn’t public knowledge, the out-of-the-box chatbot is likely to provide the wrong answer.</li>
+<li>However, when the user asks about the PTO policy, a background process searches the company database for relevant results.</li>
+<li>The top match from this result is appended to the bot’s context, so that at inference, it is given this top match and the user’s input to provide a more relevant output. An example input prompt in this case could look like:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">Given this result from the human resources policy document: {DATABASE RESULT}, respond appropriately to this user input: {USER INPUT}
+</code></pre></div><h3 id="example-map-reduce-chat-memory">Example: Map-Reduce Chat Memory<a href="#example-map-reduce-chat-memory" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>A more complex implementation of an augmentation pattern can allow you to bootstrap chatbot memory without additional frameworks or third parties. For example, a “map-reduce” style pattern follows this general outline:</p>
+<ol>
+<li>
+<p>Store every chat session in a table with columns for the session ID, user input messages, and model output messages.</p>
+</li>
+<li>
+<p>In any given session, we can check if it’s the first message of the session or not. If it is, we can follow the same logic outlined above.</p>
+</li>
+<li>
+<p>If it’s not the first session, we can run a “map-reduce” process to provide the previous chat messages as augmented context for inference.</p>
+</li>
+<li>
+<p>The first step of the map-reduce process searches the session table and returns all previous messages, which provide context for an input prompt like this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">Given these previous messages: {DATABASE RESULT}, write a sharp, concise summary of the chat session.
+</code></pre></div></li>
+<li>
+<p>The resulting output is then provided as additional context for the newest user input, with a prompt that looks something like:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">Given the following summary of the conversation: {EARLIER_RESULT}, respond appropriately to this user input: {USER INPUT}
+</code></pre></div></li>
+<li>
+<p>You may even consider adding another layer of context and combining both techniques. In our HR example, we can write a retrieval layer that brings both the session messages AND the most relevant HR data to the context window and write a prompt that includes both.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">Given this result from the human resources policy document: {DATABASE RESULT} and the following summary of the conversation: {earlier_result}, respond appropriately to this user input: {USER INPUT}
+</code></pre></div></li>
+</ol>
+<p><img src="/images/what-is-rag/rag-5.png" alt="Diagram: a user query triggers a map-reduce of previous session messages into a summary prompt; the session summary and the most relevant policies are then passed as context to produce the LLM response"></p>
+<p>Hopefully, this initial overview can help illustrate the value of augmenting inference with the data from the retrieval step. As these examples have shown, we can both increase inference accuracy and decrease the need for additional training or fine-tuning by leveraging these techniques.</p>
+<h2 id="generation-or-g">Generation, or “G”<a href="#generation-or-g" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>Alright, on to the last step. The G in RAG is the part that really grabs the headlines, since it’s the part most people know (assuming they’ve prompted a chatbot at least once in the last couple years). A lot has been written about generative AI, both from a technical and social perspective. Like I said earlier, I will not be saying much about the topic from a broad perspective. Instead, I’ll discuss alternative applications that are not <em>chatbots</em> per se, as well as some techniques to help mitigate common weaknesses in the generation process.</p>
+<h3 id="use-case-report-generation">Use Case: Report Generation<a href="#use-case-report-generation" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>First, from a use case perspective, a surprisingly one for businesses is report generation. While I certainly don’t think these technologies are uh a machine god intelligence yet, they are really quite good at summarizing documents! In many enterprise settings, summarizing a large collection of unstructured data from various sources is:</p>
+<ul>
+<li>a) an extremely time-consuming task</li>
+<li>b) a large part of <em>the task to be done</em> before the actual valuable task itself</li>
+</ul>
+<p>If we extend our earnings transcripts example from the very first section, you can imagine a scenario where someone is tasked with answering “what has been the change in sentiment expressed in earnings calls over the last year?”. The valuable task is finding the sentiment shown on the calls. But before you can do that, you need to consume all of the content in the transcripts and then synthesize it into a clear perspective. An application designed with some of the concepts mentioned in this piece could consume and index all of the transcript content, find the most relevant sections of each call through the semantic concepts expressed in those sections, and create a structured report highlighting and summarizing them.</p>
+<h3 id="enforcing-structured-responses">Enforcing Structured Responses<a href="#enforcing-structured-responses" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>Sounds great, right? But like any complex system, it’s certainly not perfect. Common issues at this stage all stem from the fact that out of the box, generative responses are probabilistic and unstructured natural language text. This isn’t compatible with the non-generative, deterministic components of most systems. This affects our report example. As most email-job people know, reports are often structured documents with specific components and sections dictated by an organization’s standards and purposes. Unstructured text doesn’t play well with that.</p>
+<p>One way to mitigate this then is to <em>enforce structured responses</em>. I hinted at this above when I said that <em>out of the box</em> the responses are unstructured text. If we move past that default setting though, there are a couple different ways to enforce some structure to these generative outputs. If you’re developing in Python or JS, you can use Jason Liu’s <a href="https://python.useinstructor.com/">instructor</a> library. While other frameworks exist, I prefer the lightweight approach of instructor. You simply define a data schema (i.e., using Pydantic) and pass it to the model as part of the inference call (example below):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">ExampleClass</span>(BaseModel):
+    transcript_name: str
+    transcript_date: bool
+    cited_section: str
+
+resp <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> client<span style="color:#f92672">.</span>chat<span style="color:#f92672">.</span>completions<span style="color:#f92672">.</span>create(
+    response_model<span style="color:#f92672">=</span>ExampleClass,
+    model<span style="color:#f92672">=</span>deployment_name,
+    messages<span style="color:#f92672">=</span>[
+        {
+            <span style="color:#e6db74">&#34;role&#34;</span>: <span style="color:#e6db74">&#34;system&#34;</span>,
+            <span style="color:#e6db74">&#34;content&#34;</span>: (<span style="color:#e6db74">&#34;You consistently output JSON.&#34;</span>),
+        },
+        {<span style="color:#e6db74">&#34;role&#34;</span>: <span style="color:#e6db74">&#34;user&#34;</span>, <span style="color:#e6db74">&#34;content&#34;</span>: <span style="color:#e6db74">&#34;PROMPT HERE&#34;</span>},
+    ],
+)
+</code></pre></div><p>At this point, most of the major model providers offer some version of this feature, including OpenAI and Mistral’s recent class of models, and as of December 2024, Ollama offers it for others like Llama3.2. Under the hood, most of these implementations are utilizing function calling to wrap the model provider client, convert the data model to a function schema, and validate the model response against the schema in the function being called. It’s fairly simple on the surface, but it allows different components to integrate as long they are using the same schemas for data interchange.</p>
+<h3 id="data-provenance">Data Provenance<a href="#data-provenance" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h3>
+<p>Let’s extend our example once more to drive the point home. In our report generation scenario, we need data provenance around the report response. In plain English, we need to be able to trace the report’s sections to the source data used to generate the response. Using structured data schemas and function calling, we can set something like this up without anything more complex than our structured replies, since they:</p>
+<ul>
+<li><strong>Enforce explicit connections</strong> between an inference and the source data, requiring every claim to link to specific pieces of source material.</li>
+<li><strong>Enable programmatic verification.</strong> With the information organized into well-defined fields, code can be written that automatically checks each claim against its cited sources. For example, if an insight claims to quote a specific span of text from a source document, we can verify that the text actually appears at those exact coordinates.</li>
+</ul>
+<p>That concludes the generation part of the system. If you’re interested in exploring this space in more depth, this is where the (unfortunately named) concept of prompt engineering comes into play. There is a lot of nuance involved in crafting the prompts for generative inference, and this piece only scratched the surface with very simple prompt examples. For more details on this particular area, I recommend starting with Eugene Yan’s prompting <a href="https://eugeneyan.com/writing/prompting/">overview</a>.</p>
+<h2 id="conclusion">Conclusion<a href="#conclusion" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>So…what is RAG? Well, like we covered at the beginning, RAG is a technique to provide relevant context for generative AI inference. While simple enough on the surface, this technique opens up a huge field of questions, like <em>How</em> do we provide this context? <em>Where</em> is this context coming from? <em>What</em> makes it relevant? The truth is every organization and developer will have different answers to these questions, determined by their use case.</p>
+<p>That’s a bit of a copout, but in the end, defining RAG wasn’t the true purpose of this piece. The real idea behind was to provide a pragmatic and grounded perspective on this emerging space, as well as some techniques and ideas that can be implemented without too many resources to develop a RAG system. The next step after grokking some of these techniques is evaluating the operational concerns of a RAG system, so thinking about things like:</p>
+<ul>
+<li>Do we leverage third party providers (like OpenAI) for models and hosting or going open source (Llama 3.2 on either a cloud platform or an on-premise hosting service)?</li>
+<li>Do we use standard out-of-the-box models (embedding or conversational) or do we need to fine-tune them for a specific subject area or vertical?</li>
+<li>Should we integrate vector storage into our existing systems or create new, stand-alone systems for generative AI that are up to date with the existing systems?</li>
+<li>How do we monitor accuracy and performance for a probabilistic system versus a more traditional deterministic one?</li>
+<li>How can we optimize our systems for rapid experimentation and changes?</li>
+</ul>
+<p><strong>If you’re looking to take a step past simple demos and integrate a system like this or are looking for answers around some of these next level questions, our team is always happy to chat, you can reach us <a href="https://sitebolts.com/contact/">here</a>.</strong></p>
+<h2 id="glossary">Glossary<a href="#glossary" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<ul>
+<li><strong>BM25 (Best Match 25):</strong> A ranking function used in search engines that scores how relevant a document is to a search query, taking into account both term frequency and document length.</li>
+<li><strong>Chunking:</strong> The process of breaking down large documents into smaller, manageable pieces that can be processed more efficiently by AI models.</li>
+<li><strong>Embedding:</strong> A way of converting text, images, or other data into lists of numbers (vectors) that capture their meaning and allow computers to process them more effectively.</li>
+<li><strong>FAISS (Facebook AI Similarity Search):</strong> An open-source library developed by Facebook for efficient similarity search and clustering of dense vectors.</li>
+<li><strong>LLM (Large Language Model):</strong> AI models like GPT that can understand and generate human-like text.</li>
+<li><strong>pgvector:</strong> A PostgreSQL extension that enables vector similarity search operations directly within a PostgreSQL database.</li>
+<li><strong>RAG (Retrieval Augmented Generation):</strong> A technique that enhances AI responses by first retrieving relevant information from a knowledge base, then using that information to generate more accurate and contextual responses.</li>
+<li><strong>Semantic Search:</strong> A search method that understands the intent and contextual meaning of search terms, rather than just matching exact keywords.</li>
+<li><strong>Vector Database:</strong> A specialized database designed to store and efficiently search through embeddings (vector representations of data).</li>
+<li><strong>Vector Embedding:</strong> The numerical representation (usually a list of numbers) of text, images, or other data that captures their meaning in a way that computers can process.</li>
+</ul>
+<h2 id="references">References<a href="#references" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>As always, development is always done on the shoulders of giants. While there are definitely plenty of other great resources out there, the following are ones that I find myself consistently coming back to. They offer knowledge gained by true experience in the nitty gritty of this emerging space, while keeping it down-to-earth, applicable, and geniunely interesting. Cannot recommend their work enough.</p>
+<ul>
+<li><a href="https://python.useinstructor.com/">Instructor</a>: A Python library for structured outputs in large language models (more languages are being added!) led by Jason Liu. Huge fan of the work they&rsquo;re doing, Jason is a great resource for developing in this space and is always releasing great documentation, guides, and these days, workshops as well.</li>
+<li><a href="https://hamel.dev/">Hamel Husain&rsquo;s</a> blog and technical writing is another great resource for developing in this space. I referenced his tweet earlier but his work covers so much more than just witty 140 character explainers. He puts out so much quality writing, guides, and technical pieces. As you can see, I&rsquo;m a huge fan of his work as well.</li>
+<li><a href="https://eugeneyan.com/">Eugene Yan&rsquo;s</a> blog and technical writing is the third giant when it comes to actual, hands-on keyboard gen AI development. Like Jason and Hamel, he puts out so much outstanding work and is really dealing with these systems at scale, day in and day out.</li>
+</ul>
+
+      </div></div>
+
+  
+  
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        <span class="button previous">
+            <a href="https://dverasc.github.io/posts/shareholder-letter-24/">
+                <span class="button__icon">←</span>
+                <span class="button__text">2024 Letter to Shareholders*</span>
+            </a>
+        </span>
+        
+        
+        <span class="button next">
+            <a href="https://dverasc.github.io/posts/ihub-presentation/">
+                <span class="button__text">Emerging Tech &amp; $$ Chat</span>
+                <span class="button__icon">→</span>
+            </a>
+        </span>
+        
+    </div>
+</div>
+
+  
+
+  
+
+</div>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2026 Powered by <a href="http://gohugo.io">Hugo</a></span>
+    
+        <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+<script src="https://dverasc.github.io/assets/main.js"></script>
+<script src="https://dverasc.github.io/assets/prism.js"></script>
+
+
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>
