@@ -2,6 +2,7 @@
 title = "Wayspire has...acquired something"
 date = "2026-11-03"
 description = "Our version of PR and a public statement on Wayspire acquiring Onset"
+draft = true
 
 +++
 
