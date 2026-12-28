@@ -3,7 +3,13 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dverasc.github.io/</loc>
-    <lastmod>2026-10-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://dverasc.github.io/posts/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://dverasc.github.io/posts/readinglist26/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://dverasc.github.io/showcase/</loc>
     <lastmod>2026-10-20T00:00:00+00:00</lastmod>
@@ -12,9 +18,6 @@
     <lastmod>2026-10-20T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://dverasc.github.io/posts/conwayslawai/</loc>
-    <lastmod>2026-10-10T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://dverasc.github.io/posts/</loc>
     <lastmod>2026-10-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://dverasc.github.io/posts/llmrace/</loc>

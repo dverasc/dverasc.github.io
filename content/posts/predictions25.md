@@ -17,7 +17,7 @@ Let’s start by grading my predictions:
 
 ### Verdict: Partially wrong.
 
-This is less a prediction and more an observation, but directionally, this held true for Sitebolts in 2025. Our work focusedon IT modernization, cloud, and technology infrastructure. But uh it seems the broader market tells a different story.
+This is less a prediction and more an observation, but directionally, this held true for Sitebolts in 2025. Our work focused on IT modernization, cloud, and technology infrastructure. But uh it seems the broader market tells a different story.
 
 Public IT firms like Accenture serve as a counter to our anecdata: they reported $69.7 billion in 2025 revenue, with *$5.9 billion in GenAI bookings (3x their 2024 GenAI revenue).* GenAI growth outpaced consulting and cloud migration. That contradicts my prediction. But here's where it gets interesting: just this week, Accenture disclosed Q1 data:
 
